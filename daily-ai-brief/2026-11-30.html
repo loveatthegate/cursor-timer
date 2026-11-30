@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>2026-11-30 · AI 软硬件早报</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink: #12202c;
+      --ink-soft: #3a4d5c;
+      --muted: #6b7c8a;
+      --paper: #f3f6f8;
+      --panel: rgba(255, 255, 255, 0.78);
+      --line: rgba(18, 32, 44, 0.08);
+      --accent: #c45c26;
+      --accent-2: #1f6f6a;
+      --hw: #1f6f6a;
+      --sw: #2a5f8f;
+      --os: #8a4b2f;
+      --mk: #b45309;
+      --shadow: 0 18px 50px rgba(18, 32, 44, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "Instrument Sans", "Noto Sans SC", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 10% -10%, rgba(31, 111, 106, 0.18), transparent 55%),
+        radial-gradient(900px 500px at 95% 5%, rgba(196, 92, 38, 0.14), transparent 50%),
+        linear-gradient(180deg, #e8eef2 0%, var(--paper) 35%, #eef2f4 100%);
+      min-height: 100vh;
+    }
+
+    .grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      z-index: 0;
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: min(1120px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: 2.5rem 0 3.5rem;
+    }
+
+    header.hero {
+      padding: 1.2rem 0 2rem;
+      animation: rise 0.7s ease both;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      font-family: "Newsreader", "Noto Sans SC", serif;
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .brand span { color: var(--accent); }
+
+    .date-pill {
+      font-size: 0.92rem;
+      color: var(--ink-soft);
+      background: rgba(255,255,255,0.7);
+      border: 1px solid var(--line);
+      padding: 0.55rem 0.9rem;
+      border-radius: 999px;
+      backdrop-filter: blur(8px);
+    }
+
+    .lede {
+      margin: 1rem 0 0;
+      max-width: 46rem;
+      color: var(--ink-soft);
+      font-size: 1.05rem;
+      line-height: 1.65;
+    }
+
+    nav.toc {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 1.4rem;
+      animation: rise 0.8s ease 0.08s both;
+    }
+
+    nav.toc a {
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 0.45rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.65);
+      border: 1px solid var(--line);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    nav.toc a:hover { transform: translateY(-1px); background: #fff; }
+
+    section.block {
+      margin-top: 1.75rem;
+      animation: rise 0.75s ease both;
+    }
+
+    section.block:nth-of-type(1) { animation-delay: 0.12s; }
+    section.block:nth-of-type(2) { animation-delay: 0.18s; }
+    section.block:nth-of-type(3) { animation-delay: 0.24s; }
+    section.block:nth-of-type(4) { animation-delay: 0.3s; }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .tag {
+      width: 0.65rem;
+      height: 0.65rem;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .tag.hw { background: var(--hw); }
+    .tag.sw { background: var(--sw); }
+    .tag.os { background: var(--os); }
+    .tag.mk { background: var(--mk); }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.85rem;
+    }
+
+    @media (max-width: 760px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    a.card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.15rem 1rem;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      border-top: 3px solid transparent;
+    }
+
+    a.card.hw { border-top-color: var(--hw); }
+    a.card.sw { border-top-color: var(--sw); }
+    a.card.os { border-top-color: var(--os); }
+
+    a.card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(18, 32, 44, 0.14);
+      box-shadow: 0 22px 56px rgba(18, 32, 44, 0.12);
+    }
+
+    a.card h3 {
+      margin: 0 0 0.45rem;
+      font-size: 1.02rem;
+      line-height: 1.4;
+      font-weight: 700;
+    }
+
+    a.card p {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.93rem;
+      line-height: 1.62;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem 0.9rem;
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .meta .src { font-weight: 600; color: var(--ink-soft); }
+    .meta .link-hint { margin-left: auto; color: var(--accent); font-weight: 600; }
+
+    .highlights {
+      background: linear-gradient(135deg, rgba(31,111,106,0.08), rgba(196,92,38,0.08));
+      border: 1px solid var(--line);
+      border-radius: calc(var(--radius) + 4px);
+      padding: 1.25rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .highlights ul {
+      margin: 0.7rem 0 0;
+      padding-left: 1.1rem;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    .highlights li { margin-bottom: 0.45rem; }
+    .highlights strong { color: var(--ink); font-weight: 650; }
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 760px) {
+      .quotes { grid-template-columns: 1fr; }
+    }
+
+    .quote {
+      background: rgba(255,255,255,0.72);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 0.9rem 1rem;
+    }
+
+    .quote .sym {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .quote .px {
+      margin-top: 0.25rem;
+      font-family: "Newsreader", serif;
+      font-size: 1.45rem;
+      font-weight: 600;
+    }
+
+    .quote .chg { font-size: 0.82rem; margin-top: 0.15rem; }
+    .chg.up { color: #0f7a4a; }
+    .chg.down { color: #b42318; }
+    .chg.flat { color: var(--muted); }
+
+    footer {
+      margin-top: 2.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 0.8rem;
+      line-height: 1.65;
+      animation: rise 0.8s ease 0.35s both;
+    }
+
+    footer a { color: var(--sw); }
+
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="hero">
+      <div class="brand-row">
+        <h1 class="brand">AI 软硬件<span>早报</span></h1>
+        <div class="date-pill">2026-11-30 · 星期一</div>
+      </div>
+      <p class="lede">周一开盘前，国内侧是优必选 Walker S3、DeepSeek 昇腾 950 算子升级与电信开源 Xing4.1；海外侧则是亚马逊要卖自研 AI 芯片、野村下调 Rubin 出货，以及黄仁勋本周国会听证。美股仍锚定周五反弹，港 / A 已给出周一早盘分时。</p>
+      <nav class="toc" aria-label="栏目导航">
+        <a href="#hw">国内硬件</a>
+        <a href="#sw">国内软件</a>
+        <a href="#os">海外动态</a>
+        <a href="#today">今日看点 / 行情</a>
+      </nav>
+    </header>
+
+    <section class="block" id="hw">
+      <div class="section-head">
+        <span class="tag hw" aria-hidden="true"></span>
+        <h2>国内硬件</h2>
+      </div>
+      <div class="grid">
+        <a class="card hw" href="https://www.ithome.com/1/034/100.htm" target="_blank" rel="noopener">
+          <h3>优必选发布工业人形 Walker S3：2070 TOPS，国产化率超 93%</h3>
+          <p>身高 1.74m、重 59.3kg（减重约 14%），51 自由度、最高 2m/s 行走；端侧算力约 2070 TOPS，9 目视觉矩阵，单次作业约 8 小时并可热插拔换电。工业人形继续用「开箱即开工」叙事抢产线订单。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card hw" href="https://www.guancha.cn/CaiJing/2026_11_29_910334.shtml" target="_blank" rel="noopener">
+          <h3>DeepSeek 集中升级昇腾 950：稀疏注意力预填充约 425 TFLOPS</h3>
+          <p>官方 GitHub 同步更新 DeepGEMM / FlashMLA / DeepEP 等组件，覆盖矩阵乘、稀疏注意力与 MoE 专家并行；专家分发带宽在测试配置下接近链路上限约 90%–95%。国产 NPU 软件栈继续用开源算子追「吃满硬件」。</p>
+          <div class="meta"><span class="src">观察者网</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card hw" href="https://www.guancha.cn/CaiJing/2026_11_29_910334.shtml" target="_blank" rel="noopener">
+          <h3>华为定制 HBM 路线浮出：ISSCC 2027 论文写 4096-DQ</h3>
+          <p>预备议程披露 Custom HBM 含内存控制器与五层晶圆对晶圆混合键合；同场长鑫也有 32Gb DDR5 相关论文。存储从「标准 HBM 外购」走向与 AI 芯片更紧耦合的联合设计。</p>
+          <div class="meta"><span class="src">观察者网</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card hw" href="https://www.ithome.com/1/034/268.htm" target="_blank" rel="noopener">
+          <h3>消息称奕境汽车将与宇树科技签约：机器人进门店卖车</h3>
+          <p>合作覆盖「研产供销服」，分阶段落地终端场景、研发共创与智慧工厂。车企渠道成为人形 / 四足机器人的新演示场。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card hw" href="https://www.ithome.com/1/034/076.htm" target="_blank" rel="noopener">
+          <h3>爱玛加入华为「鸿图计划」：开源鸿蒙上车两轮 + 海思 AI 视觉</h3>
+          <p>黑翼旗舰部分版本搭上海思 AI 视觉芯片与 HiCar，宣称行业首个两轮 AI 纯视觉辅助驾驶。开源鸿蒙从消费电子向出行终端外溢。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card hw" href="https://www.ithome.com/1/034/220.htm" target="_blank" rel="noopener">
+          <h3>福瑞泰克 800 万像素摄像头模组 FVM85 量产交付</h3>
+          <p>支持 LED 闪烁抑制与多 SoC 平台适配，已获国内头部自主品牌定点。智驾感知供应链继续往高像素、平台化推进。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card hw" href="https://www.nbd.com.cn/articles/2026-11-29/4662263.html" target="_blank" rel="noopener">
+          <h3>光模块设备商猎奇智能 IPO 中签结果出炉，发行价 97.53 元</h3>
+          <p>中签号码约 9625 个。AI 基建景气继续向光通信设备与封装测试环节传导，一级市场定价偏贵。</p>
+          <div class="meta"><span class="src">每日经济新闻</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="sw">
+      <div class="section-head">
+        <span class="tag sw" aria-hidden="true"></span>
+        <h2>国内软件</h2>
+      </div>
+      <div class="grid">
+        <a class="card sw" href="https://www.qudong.com/article/530995.html" target="_blank" rel="noopener">
+          <h3>中国电信开源 Xing4.1-Preview：285B MoE，8192 张昇腾 910C 训练</h3>
+          <p>总参约 2850 亿、激活约 170 亿，面向代码与长程 Agent；权重提供 MindSpore / PyTorch。运营商云把「昇腾训练 + 开源模型」写成可核验技术报告。</p>
+          <div class="meta"><span class="src">驱动中国</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card sw" href="https://www.ithome.com/1/034/083.htm" target="_blank" rel="noopener">
+          <h3>张朝阳：「有点庆幸」搜狐没做大模型，「钱是烧不完的」</h3>
+          <p>称 2022 年后几乎所有企业都想进场，回看庆幸自己没烧算力；资源仍押在社交「关注流」。门户老兵用「不进场」给 AI 资本开支泼冷水。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card sw" href="https://www.ithome.com/1/034/241.htm" target="_blank" rel="noopener">
+          <h3>阿里 Qoder IDE V1.42：手机可远程看进度、确认与追加指令</h3>
+          <p>移动端遥控桌面 Agent 任务，目前仅支持 iOS。编程助手从「坐在电脑前」扩到「离开工位也能盯住跑批」。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card sw" href="https://www.guancha.cn/CaiJing/2026_11_29_910334.shtml" target="_blank" rel="noopener">
+          <h3>腾讯完整开源 DFly2 推测解码：复用目标模型 KV / 稀疏注意力</h3>
+          <p>AngelSpec 开放权重与训练代码，适配 DeepSeek / 智谱 Flash 等草稿模型；长上下文与 Agent 任务吞吐相对强基线分别约 +62% / +81%。推理侧继续用「少算重复」换并发。</p>
+          <div class="meta"><span class="src">观察者网</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card sw" href="https://www.ithome.com/1/033/980.htm" target="_blank" rel="noopener">
+          <h3>开源鸿蒙社区发布具身智能 OS RoboOH 2.0</h3>
+          <p>以 RoboMaestro 运行底座与 RoboFrame 本体抽象层兼容多形态机器人，覆盖感知、推理与运动控制。系统软件层试图给国产具身赛道提供统一底座。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-28</span><span class="link-hint">原文 →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="os">
+      <div class="section-head">
+        <span class="tag os" aria-hidden="true"></span>
+        <h2>海外动态</h2>
+      </div>
+      <div class="grid">
+        <a class="card os" href="https://www.ithome.com/1/034/264.htm" target="_blank" rel="noopener">
+          <h3>亚马逊拟向其他企业出售自研 AI 芯片，挑战英伟达</h3>
+          <p>彭博称 CEO 贾西在财报会上挑明外销计划；贝索斯视其为有望并列 Prime / 商城 / AWS 的「第四支柱」。云巨头定制芯片从自用走向对外销售。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://wallstreetcn.com/articles/3786932" target="_blank" rel="noopener">
+          <h3>野村下调英伟达 Rubin 今年出货预期约 19%，SpaceX 撑明年</h3>
+          <p>归因 HBM4、散热盖、PCB 等零部件问题；称 2027 年机架增量高度绑定 SpaceX，且收入暴增更多靠涨价而非量。买方研报给「量价拆分」泼冷水。</p>
+          <div class="meta"><span class="src">华尔街见闻</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://www.theverge.com/ai-artificial-intelligence/1046023/jensen-huang-scheduled-to-testify-before-congress-this-week" target="_blank" rel="noopener">
+          <h3>The Verge：黄仁勋本周赴国会作证，谈 AI 出口管制</h3>
+          <p>报道称周二闭门出席众议院环节，周四公开参议院听证。监管窗口与 GTC / AWS 大会叠在同一周。</p>
+          <div class="meta"><span class="src">The Verge</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://wallstreetcn.com/articles/3786936" target="_blank" rel="noopener">
+          <h3>Anthropic 否认「投毒」AI 研究：称 Claude 会犯错、过度谨慎</h3>
+          <p>回应开发者关于训练参数被改、实验失败的指控；强调非蓄意破坏。模型厂安全策略与用户可观测性冲突再起。</p>
+          <div class="meta"><span class="src">华尔街见闻</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://www.ithome.com/1/034/305.htm" target="_blank" rel="noopener">
+          <h3>AI 热潮推高光网络设备价：有运营商交货最长约一年半</h3>
+          <p>The Register 援引 RETN：设备自年初涨约 50%，交期从约 3 个月拉到 12–18 个月。光通信瓶颈从光模块芯片延伸到整网设备排产。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://www.ithome.com/1/034/261.htm" target="_blank" rel="noopener">
+          <h3>杨立昆：仅靠文本训练，AI 永远到不了人类水平智能</h3>
+          <p>称文本只覆盖人类知识狭窄切片，缺乏物理与因果直觉；反对继续单押扩大文本 LLM。学界「世界模型」派继续挑战 scaling 教条。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://www.ithome.com/1/034/195.htm" target="_blank" rel="noopener">
+          <h3>台积电 3nm 吃紧，消息称三星欲以 2nm 抢谷歌 / 亚马逊服务器芯片</h3>
+          <p>Agentic AI 推高服务器 CPU 需求；报道称三星瞄准亚马逊 Graviton6、谷歌 Axion3 订单并加速良率。先进制程争夺从手机 SoC 扩到云侧自研芯。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://www.ithome.com/1/034/291.htm" target="_blank" rel="noopener">
+          <h3>Microchip 拟拆分数据中心解决方案业务并推动上市</h3>
+          <p>新实体暂名 PMCS，预计 2027 年 4 月独立运营，IPO 后母公司仍持股至少 80%。传统 MCU 厂商把数据中心连通 / 计时业务单独估值。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://www.ithome.com/1/034/240.htm" target="_blank" rel="noopener">
+          <h3>三星电机据传首次拒绝全球科技巨头 MLCC 压价</h3>
+          <p>AI 需求令多层陶瓷电容供应收紧，供应商谈判地位反转。被动元件成为 AI 服务器 BOM 里的新定价权环节。</p>
+          <div class="meta"><span class="src">IT之家</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://wallstreetcn.com/articles/3786944" target="_blank" rel="noopener">
+          <h3>传 AI 或逼近破解 RSA：马斯克称「有所耳闻」</h3>
+          <p>见闻梳理科学家警告与马斯克转述；尚未有可核验公开证明。加密体系风险叙事升温，需与正式论文 / 标准组织声明交叉验证。</p>
+          <div class="meta"><span class="src">华尔街见闻</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://wallstreetcn.com/articles/3786937" target="_blank" rel="noopener">
+          <h3>本周日程：美非农、黄仁勋听证、特斯拉股东大会、GTC / AWS</h3>
+          <p>另有硅谷人形峰会或见 Optimus Gen3、Marvell / Credo 财报。监管、发布与宏观数据挤在同一交易周。</p>
+          <div class="meta"><span class="src">华尔街见闻</span><span>2026-11-29</span><span class="link-hint">原文 →</span></div>
+        </a>
+        <a class="card os" href="https://wallstreetcn.com/articles/3786951" target="_blank" rel="noopener">
+          <h3>中金：美股 AI 敞口「五六七」，A 股偏硬件「一三六」</h3>
+          <p>比较盈利 / 市值 / 增速结构后称美国软硬更均衡、A 股硬件主导；若 AI 投资放缓，两边下行弹性不同。卖方把「敞口地图」写成周一开盘谈资。</p>
+          <div class="meta"><span class="src">华尔街见闻</span><span>2026-11-30</span><span class="link-hint">原文 →</span></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="block" id="today">
+      <div class="section-head">
+        <span class="tag mk" aria-hidden="true"></span>
+        <h2>今日看点 / 行情摘要</h2>
+      </div>
+      <div class="highlights">
+        <ul>
+          <li><strong>硬件主线：</strong>优必选 Walker S3；DeepSeek 昇腾 950 算子；华为定制 HBM 论文线索；奕境 × 宇树门店机器人；爱玛鸿图 / 海思视觉；福瑞泰克高像素模组；猎奇智能光模块 IPO。</li>
+          <li><strong>软件主线：</strong>电信 Xing4.1-Preview 开源；张朝阳「庆幸没做大模型」；阿里 Qoder 手机遥控；腾讯 DFly2 推测解码；RoboOH 2.0 具身 OS。</li>
+          <li><strong>海外主线：</strong>亚马逊外销自研 AI 芯片；野村砍 Rubin 出货、押 SpaceX；黄仁勋本周听证；Anthropic 否认投毒；光网络涨价延期；杨立昆反纯文本 scaling；三星抢 2nm 云芯；Microchip 拆分数据中心业务；MLCC 供应商拒压价；RSA 破解传闻；中金 AI 敞口比较。</li>
+          <li><strong>今日观察：</strong>周一主题从「周末落地叙事」切回「监管 + 出货预期」——国会听证与 Rubin / 光通信交期可能主导波动；国内则看人形量产与昇腾软件栈是否被二次验证。</li>
+          <li><strong>行情：</strong>周一约 02:00 UTC——美股周末休市，沿用<strong>周五全日</strong>（11-27 vs 11-25）：纳指约 +2.31%、SOX 约 +4.69%；ANT 约 +10.98%、LITE 约 +7.98%、MU 约 +7.60%、DELL 约 +6.70%、NVDA 约 +0.80%。港 / A 已有<strong>周一盘中</strong>（vs 周五）：光迅约 +10.01%、剑桥科技约 +3.89%、优必选约 +3.37%、中芯约 +2.43%；寒武纪约 −1.79%、阿里约 −1.64%、小米约 −4.10%。</li>
+          <li><strong>风险提示：</strong>公开行情与产业消息仅供参考，非投资建议；以官方发布与交易所披露为准。</li>
+        </ul>
+        <div class="quotes" aria-label="公开行情摘录">
+          <div class="quote"><div class="sym">纳斯达克 · 周五全日</div><div class="px">24129.50</div><div class="chg up">+2.31% · 11-27 vs 11-25</div></div>
+          <div class="quote"><div class="sym">SOX · 周五全日</div><div class="px">9186.71</div><div class="chg up">+4.69% · 11-27 vs 11-25</div></div>
+          <div class="quote"><div class="sym">NVDA · 美股周五</div><div class="px">$150.49</div><div class="chg up">+0.80% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">AMD · 美股周五</div><div class="px">$424.54</div><div class="chg up">+4.56% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">AVGO · 美股周五</div><div class="px">$312.34</div><div class="chg up">+3.82% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">TSM · 美股周五</div><div class="px">$353.34</div><div class="chg up">+3.21% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">MU · 美股周五</div><div class="px">$646.95</div><div class="chg up">+7.60% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">INTC · 美股周五</div><div class="px">$57.40</div><div class="chg up">+5.38% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">ORCL · 美股周五</div><div class="px">$107.13</div><div class="chg up">+3.13% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">SMCI · 美股周五</div><div class="px">$23.76</div><div class="chg up">+1.93% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">CRWV · 美股周五</div><div class="px">$44.15</div><div class="chg up">+3.71% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">DELL · 美股周五</div><div class="px">$316.96</div><div class="chg up">+6.70% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">LITE · 美股周五</div><div class="px">$514.63</div><div class="chg up">+7.98% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">META · 美股周五</div><div class="px">$628.96</div><div class="chg up">+3.13% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">GOOGL · 美股周五</div><div class="px">$274.96</div><div class="chg up">+0.68% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">MSFT · 美股周五</div><div class="px">$492.85</div><div class="chg up">+0.60% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">AMZN · 美股周五</div><div class="px">$254.12</div><div class="chg up">+3.96% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">AAPL · 美股周五</div><div class="px">$358.54</div><div class="chg up">+0.83% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">ANT · 美股周五</div><div class="px">$91.88</div><div class="chg up">+10.98% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">ACN · 美股周五</div><div class="px">$241.84</div><div class="chg up">+0.56% · vs 11-25</div></div>
+          <div class="quote"><div class="sym">0700.HK · 腾讯 · 周一盘中</div><div class="px">HK$353.20</div><div class="chg up">+0.34% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">0981.HK · 中芯 · 周一盘中</div><div class="px">HK$54.70</div><div class="chg up">+2.43% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">9880.HK · 优必选 · 周一盘中</div><div class="px">HK$61.35</div><div class="chg up">+3.37% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">9988.HK · 阿里 · 周一盘中</div><div class="px">HK$86.85</div><div class="chg down">−1.64% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">1810.HK · 小米 · 周一盘中</div><div class="px">HK$26.66</div><div class="chg down">−4.10% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">688256.SS · 寒武纪 · 周一盘中</div><div class="px">¥1098.99</div><div class="chg down">−1.79% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">002230.SZ · 科大讯飞 · 周一盘中</div><div class="px">¥36.01</div><div class="chg up">+0.17% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">688041.SS · 海光信息 · 周一盘中</div><div class="px">¥186.99</div><div class="chg up">+0.33% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">603019.SS · 中科曙光 · 周一盘中</div><div class="px">¥76.85</div><div class="chg up">+1.05% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">688825.SS · 长鑫科技 · 周一盘中</div><div class="px">¥37.16</div><div class="chg up">+0.62% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">603083.SS · 剑桥科技 · 周一盘中</div><div class="px">¥109.74</div><div class="chg up">+3.89% · vs 11-27</div></div>
+          <div class="quote"><div class="sym">002281.SZ · 光迅科技 · 周一盘中</div><div class="px">¥95.76</div><div class="chg up">+10.01% · vs 11-27</div></div>
+        </div>
+        <p style="margin:0.85rem 0 0;font-size:0.78rem;color:var(--muted);">周一凌晨采集：美股周末休市，报价沿用周五全日收盘（11-27 vs 11-25）；港股 / A 股为周一盘中价相对周五收盘。公开行情摘录非投资建议。</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>采集窗口约 2026-11-29 02:00 UTC → 2026-11-30 02:15 UTC（周一早报）。</p>
+      <p>主要来源：IT之家 RSS / 正文（高 id 已至 <code>1/034/306</code>）、华尔街见闻信息流与文章 API（api-one-wscn）、观察者网硬科技早报、驱动中国早报、投资界（www.pedaily.cn，高 id≈572556）、每经网栏目页、The Verge AI Atom、WIRED AI RSS、BBC Tech RSS、Yahoo Finance chart；Google News RSS 仅作发现、不直链正文。</p>
+      <p>跳过 / 受限：TechCrunch AI RSS 返回 403 / Cloudflare；Anthropic /news/rss 仍为 Not Found；Google News 不直链正文；Bloomberg / Reuters / 36氪 / itjuzi 习惯性跳过或不可用；Yahoo quote v7 Unauthorized（改用 chart）；WIRED AI / NVIDIA 博客近 24h 无新重大稿；会员见闻早报（3786942）仅作线索；特斯拉收购 Emag、美军基地数据中心、冯骥长文、有赞告别 SaaS、OpenAI×苹果互诉等上期主线不重复铺陈；黄仁勋个人八卦与「前 OpenAI 研究员职场八卦」不展开；校招让 AI 预算等旧闻不重复。</p>
+      <p>本页为公开资讯汇编，非投资建议。归档：<a href="./index.html">daily-ai-brief/index.html</a></p>
+    </footer>
+  </div>
+</body>
+</html>
